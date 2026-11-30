@@ -330,6 +330,13 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 1rem;
 }
 
+.servicio__icono img {
+  height: 60px;
+  width: auto;
+  display: block;
+  margin-inline: auto;
+}
+
 .servicio h3 {
   font-family: var(--serif);
   font-size: 1.35rem;

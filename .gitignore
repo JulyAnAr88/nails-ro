@@ -50,3 +50,4 @@ $RECYCLE.BIN/
 # ===== Archivos temporales =====
 *.tmp
 *.temp
+static/temp/

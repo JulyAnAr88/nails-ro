@@ -1,4 +1,11 @@
 {
   "categorias": ["Soft Gel", "Capping", "Esmaltado", "Francesitas", "Nail Art", "Diseños especiales"],
-  "items": []
+  "items": [
+    { "titulo": "Diseño french babyboomer", "categoria": "Francesitas", "imagen": "static/img/galeria/img_1.jpg" },
+    { "titulo": "Diseño french babyboomer", "categoria": "Francesitas", "imagen": "static/img/galeria/img_2.jpg" },
+    { "titulo": "Diseño french babyboomer", "categoria": "Esmaltado", "imagen": "static/img/galeria/img_3.jpg" },
+    { "titulo": "Diseño french babyboomer", "categoria": "Francesitas", "imagen": "static/img/galeria/img_4.jpg" },
+    { "titulo": "Diseño french babyboomer", "categoria": "Francesitas", "imagen": "static/img/galeria/img_5.jpg" },
+    { "titulo": "Diseño french babyboomer", "categoria": "Esmaltado", "imagen": "static/img/galeria/img_6.jpg" }
+  ]
 }

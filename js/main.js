@@ -99,16 +99,26 @@ function linkWhatsApp(mensaje) {
    ========================================================================= */
 function renderServicios() {
   const grid = $("#servicios-grid");
-  const iconos = { semipermanente: "✨", capping: "💅", softgel: "🌸", softgelxxl: "💎" };
+  const iconos = {
+    semipermanente: "static/img/icons/esmaltado.png",
+    capping: "static/img/icons/capping.png",
+    softgel: "static/img/icons/softgel.png",
+    softgelxxl: "static/img/icons/softgelxxl.png"
+  };
 
-  grid.innerHTML = precios.tecnicas.map((t) => `
-    <article class="servicio">
-      <div class="servicio__icono">${iconos[t.id] || "✦"}</div>
-      <h3>${t.nombre}</h3>
-      <p>${t.descripcion}</p>
-      <div class="servicio__precio">${precio(t.precio)}</div>
-    </article>
-  `).join("");
+  grid.innerHTML = precios.tecnicas.map((t) => {
+    const icono = iconos[t.id];
+    return `
+      <article class="servicio">
+        <div class="servicio__icono">
+          ${icono ? `<img src="${icono}" alt="" loading="lazy" />` : "<span>✦</span>"}
+        </div>
+        <h3>${t.nombre}</h3>
+        <p>${t.descripcion}</p>
+        <div class="servicio__precio">${precio(t.precio)}</div>
+      </article>
+    `;
+  }).join("");
 }
 
 /* =========================================================================
