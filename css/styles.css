@@ -872,6 +872,38 @@ button { font-family: inherit; cursor: pointer; }
 
 .footer__copyright { color: var(--beige); font-size: 0.8rem; }
 
+.footer__desarrollador { color: var(--beige); font-size: 0.8rem; }
+
+.footer__desarrollador a {
+  color: var(--rosa);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rosa);
+  background: linear-gradient(
+    90deg,
+    var(--rosa) 0%,
+    #ffffff 30%,
+    var(--rosa) 60%,
+    #ffffff 85%,
+    var(--rosa) 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brillo-texto 4s linear infinite;
+  transition: filter 0.25s ease;
+}
+
+.footer__desarrollador a:hover { filter: brightness(1.2); }
+
+@keyframes brillo-texto {
+  0% { background-position: 150% 0; }
+  100% { background-position: -150% 0; }
+}
+
 /* --- Animaciones de aparición --- */
 .revelar {
   opacity: 0;
