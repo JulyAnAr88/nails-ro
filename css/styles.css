@@ -630,6 +630,14 @@ button { font-family: inherit; cursor: pointer; }
 
 .trabajo__titulo { font-family: var(--serif); font-size: 1.1rem; }
 
+.trabajo__desc {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-top: 0.15rem;
+}
+
 .galeria__vacio {
   grid-column: 1 / -1;
   text-align: center;

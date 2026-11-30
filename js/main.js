@@ -322,9 +322,10 @@ function renderItems() {
 
   grid.innerHTML = items.map((i) => `
     <figure class="trabajo" data-titulo="${i.titulo || ""}" data-img="${i.imagen || ""}">
-      ${i.imagen ? `<img src="${i.imagen}" alt="${i.titulo || "Trabajo de VELVET"}" loading="lazy" />` : `<div class="trabajo__placeholder">VELVET</div>`}
+      ${i.imagen ? `<img src="${i.imagen}" alt="${i.descripcion || i.titulo || "Trabajo de VELVET"}" loading="lazy" />` : `<div class="trabajo__placeholder">VELVET</div>`}
       <figcaption class="trabajo__overlay">
         <span class="trabajo__titulo">${i.titulo || ""}</span>
+        ${i.descripcion ? `<span class="trabajo__desc">${i.descripcion}</span>` : ""}
       </figcaption>
     </figure>
   `).join("");
