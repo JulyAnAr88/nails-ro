@@ -35,7 +35,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
         <a href="#calculadora">Calculadora</a>
-        <a href="#galeria">Galería</a>
+        <a href="#instagram">Instagram</a>
         <a href="#promociones">Promociones</a>
         <a href="#politicas">Políticas</a>
         <a href="#contacto">Contacto</a>
@@ -56,7 +56,7 @@
         <p id="hero-propuesta">Cuidado, diseño y embellecimiento de uñas. Elegancia y creatividad en cada detalle.</p>
         <div class="hero__botones">
           <a href="#contacto" class="boton boton--rosa">Reservar mi turno</a>
-          <a href="#galeria" class="boton">Ver trabajos</a>
+          <a href="#instagram" class="boton">Ver trabajos</a>
         </div>
       </div>
     </section>
@@ -119,16 +119,25 @@
       </div>
     </section>
 
-    <!-- ===================== GALERÍA ===================== -->
-    <section id="galeria" class="seccion seccion--clara">
+    <!-- ===================== INSTAGRAM ===================== -->
+    <section id="instagram" class="seccion seccion--clara">
       <div class="contenedor">
         <header class="encabezado-seccion">
           <span class="etiqueta">Nuestros trabajos</span>
-          <h2>Galería</h2>
+          <h2>Seguinos en Instagram</h2>
           <div class="separador"></div>
         </header>
-        <div class="filtros" id="galeria-filtros"><!-- se renderiza --></div>
-        <div class="galeria__grid" id="galeria-grid"><!-- se renderiza --></div>
+        <div class="instagram-feed" id="instagram-feed">
+          <!-- ============================================================
+               PEGÁ ACÁ EL CÓDIGO DE EMBED de tu widget de Instagram
+               (SnapWidget / EmbedSocial / Elfsight, etc.). Reemplazá
+               todo el bloque de adentro de .instagram-feed por ese código.
+               ============================================================ -->
+          <div class="instagram-cta">
+            <p>Nuestros trabajos y diseños los publicamos en Instagram.</p>
+            <a class="boton boton--rosa" id="instagram-btn" href="#" target="_blank" rel="noopener">Ver trabajos en Instagram</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -249,7 +258,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
         <a href="#calculadora">Calculadora</a>
-        <a href="#galeria">Galería</a>
+        <a href="#instagram">Instagram</a>
         <a href="#politicas">Políticas</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -272,15 +281,6 @@
   <button class="volver-arriba" id="volver-arriba" aria-label="Volver arriba">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox__cerrar" id="lightbox-cerrar" aria-label="Cerrar">×</button>
-    <figure>
-      <img class="lightbox__imagen" id="lightbox-img" src="" alt="" />
-      <figcaption class="lightbox__titulo" id="lightbox-titulo"></figcaption>
-    </figure>
-  </div>
 
   <script src="js/main.js"></script>
 </body>

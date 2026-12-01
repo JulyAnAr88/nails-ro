@@ -1,6 +1,8 @@
 # VELVET — Nail Studio
 
-Sitio web estático para **VELVET**, una marca de cuidado, diseño y embellecimiento de uñas. Incluye una **calculadora de precios**, una **galería** y dos **herramientas de administración** para cargar contenido sin tocar código.
+Sitio web estático para **VELVET**, una marca de cuidado, diseño y embellecimiento de uñas. Incluye una **calculadora de precios** y una **herramienta de administración** para gestionarlos sin tocar código.
+
+La **galería de trabajos vive en Instagram** y se muestra embebida en el sitio.
 
 ---
 
@@ -8,8 +10,7 @@ Sitio web estático para **VELVET**, una marca de cuidado, diseño y embellecimi
 
 ```
 ro-nails/
-├── index.html              → Página principal (una sola página, todas las secciones)
-├── cargargaleria.html      → 🔒 Herramienta: subir fotos a la galería
+├── index.html              → Página principal (todas las secciones)
 ├── cargarprecios.html      → 🔒 Herramienta: gestionar precios
 ├── favicon.svg / favicon.png → Favicon (estrella rosa)
 ├── CNAME                   → Dominio propio (velvetnails.com.ar)
@@ -17,19 +18,15 @@ ro-nails/
 ├── css/
 │   └── styles.css          → Estilos (identidad VELVET)
 ├── js/
-│   ├── main.js             → Lógica del sitio (servicios, calculadora, galería, nav)
-│   ├── cargargaleria.js    → Lógica de la carga de fotos
+│   ├── main.js             → Lógica del sitio (servicios, calculadora, navegación)
 │   └── cargarprecios.js    → Lógica de la gestión de precios
 ├── data/
 │   ├── precios.json        → Técnicas, decoraciones y retiros ⭐
-│   ├── config.json         → Marca y contacto
-│   └── galeria.json        → Categorías y fotos de la galería
+│   └── config.json         → Marca y contacto
 └── static/
     ├── logo.png            → Logo de marca (recortado al contenido)
     ├── logo_hero.png       → Logo para el hero
-    └── img/
-        ├── icons/          → Íconos de la sección Servicios
-        └── galeria/        → Fotos de la galería
+    └── img/icons/          → Íconos de la sección Servicios
 ```
 
 ---
@@ -100,19 +97,37 @@ Ya está configurado. Resumen por si hay que repetirlo:
 
 ---
 
-## 🔒 Herramientas de administración
+## Galería en Instagram
 
-Dos páginas para cargar contenido **desde el navegador (celular o PC)** sin editar archivos a mano. Ambas usan la **misma contraseña** y la **misma conexión con GitHub**, y guardan directamente en el repo (GitHub Pages los publica en 1-2 min).
+La galería de trabajos se gestiona desde **Instagram** y se muestra embebida en la sección *"Seguinos en Instagram"* del sitio.
 
-| Página | Qué hace |
-|--------|----------|
-| **`/cargargaleria`** | Sube una foto con nombre, descripción y categoría a la galería. |
-| **`/cargarprecios`** | Edita, agrega y quita técnicas, decoraciones y retiros. |
+### Cómo embeber el feed
+
+1. Elegí un servicio de widgets de Instagram: **SnapWidget**, **EmbedSocial** o **Elfsight** (tienen planes gratis).
+2. Creá la cuenta y **vinculá tu perfil** de Instagram.
+3. Generá el código de embed (iframe o script).
+4. Pegá ese código en **`index.html`**, dentro de:
+
+   ```html
+   <div class="instagram-feed" id="instagram-feed">
+     <!-- pegá acá el código de embed -->
+   </div>
+   ```
+
+   Reemplazá el bloque `.instagram-cta` de ejemplo por ese código (o dejalo como respaldo).
+
+> **Mientras no pegues el código**, se muestra un botón *"Ver trabajos en Instagram"* que lleva a tu perfil: el sitio funciona igual.
+
+---
+
+## 🔒 Herramienta de administración
+
+**`/cargarprecios`** para gestionar los precios **desde el navegador (celular o PC)** sin editar archivos a mano. Usa la API de GitHub para guardar directamente en el repo (GitHub Pages lo publica en 1-2 min).
 
 ### Contraseña
 
 - **`velvet`**
-- Para cambiarla: editá `CLAVE_ADMIN` en `js/cargargaleria.js` y en `js/cargarprecios.js` (deben coincidir).
+- Para cambiarla: editá `CLAVE_ADMIN` en `js/cargarprecios.js`.
 
 > La contraseña es un filtro visual. La seguridad real la da el **token de GitHub**, que se guarda solo en tu navegador.
 
@@ -127,29 +142,18 @@ También funciona un token **Classic** con el scope **`repo`**.
 
 > El token con permiso de escritura permite modificar el repo. No lo compartas.
 
-### Primera configuración (en cualquiera de las dos páginas)
+### Usar `/cargarprecios`
 
 1. Entrá con la contraseña.
 2. Pegá el **token**, el **usuario** (`julyanar88`) y el **repo**.
-3. Tocá **"Probar y guardar conexión"**. Si dice *Conexión OK*, quedó guardado en ese navegador.
-4. A partir de ahí, la otra página ya queda configurada (comparten la misma conexión).
-
-> En el dominio propio no se detecta el usuario/repo automáticamente; se cargan una vez y quedan guardados.
-
-### Cargar una foto (`/cargargaleria`)
-
-1. **Foto** (se optimiza sola a máx. 1400px), **nombre**, **descripción** y **categoría**.
-2. **Subir a la galería**.
-3. La imagen se guarda en `static/img/galeria/` y se agrega el ítem a `data/galeria.json` (si la categoría es nueva, se crea sola).
-
-### Gestionar precios (`/cargarprecios`)
-
-1. Entrá (si ya configuraste la conexión, los precios se cargan solos).
-2. Editá lo que necesites en **Técnicas**, **Decoraciones** o **Retiros**.
-3. Botones **"+ Agregar"** y **"✕ Quitar"** en cada grupo.
-4. **Guardar precios** → reescribe `data/precios.json` completo.
+3. Tocá **"Probar y cargar precios"**. Si dice *Conexión OK*, los precios se cargan.
+4. Editá lo que necesites en **Técnicas**, **Decoraciones** o **Retiros**.
+5. Botones **"+ Agregar"** y **"✕ Quitar"** en cada grupo.
+6. **Guardar precios** → reescribe `data/precios.json` completo.
 
 > Los campos de precio solo aceptan números (sin puntos ni comas): escribí `12000`, no `12.000`.
+>
+> En el dominio propio no se detecta el usuario/repo automáticamente; se cargan una vez y quedan guardados en ese navegador.
 
 ---
 
@@ -191,32 +195,9 @@ En **`data/config.json`**:
 - `horarios`: texto libre.
 - `mensajeReserva`: mensaje pre-cargado que se abre en WhatsApp.
 
-## Agregar fotos a la mano (alternativa)
-
-1. Copiá las fotos a **`static/img/galeria/`**.
-2. Agregá los ítems en **`data/galeria.json`**:
-
-```json
-{
-  "categorias": ["Soft Gel", "Capping", "Esmaltado", "Francesitas", "Nail Art", "Diseños especiales"],
-  "items": [
-    {
-      "titulo": "Diseño french babyboomer",
-      "descripcion": "Detalle del trabajo",
-      "categoria": "Francesitas",
-      "imagen": "static/img/galeria/foto1.jpg"
-    }
-  ]
-}
-```
-
-- `categoria` debe coincidir con una de la lista `categorias`.
-- `descripcion` es opcional (se muestra debajo del título y sirve como texto alternativo).
-
 ---
 
-## Secciones pendientes de completar
+## Secciones pendientes
 
+- **Feed de Instagram**: pegar el código de embed (ver *Galería en Instagram*).
 - **Promociones**: muestra un mensaje de "próximamente".
-- **Políticas**: ya cargadas (editar en `index.html`, dentro de `#politicas`).
-- **Fotos del hero**: se usa `logo_hero.png`; falta una foto real de trabajo si se desea.

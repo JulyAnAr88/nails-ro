@@ -1,6 +1,6 @@
 /* =========================================================================
    VELVET — Nail Studio
-   Lógica del sitio: datos, servicios, calculadora, galería, navegación.
+   Lógica del sitio: datos, servicios, calculadora, navegación.
    ========================================================================= */
 
 "use strict";
@@ -21,7 +21,6 @@ async function cargarJSON(url) {
 /* ---------- Estado global ---------- */
 let precios = null;
 let config = null;
-let galeria = null;
 
 const estado = {
   tecnica: null,       // { id, nombre, precio }
@@ -41,10 +40,9 @@ async function iniciar() {
   configurarVolverArriba();
 
   try {
-    [precios, config, galeria] = await Promise.all([
+    [precios, config] = await Promise.all([
       cargarJSON("data/precios.json"),
-      cargarJSON("data/config.json"),
-      cargarJSON("data/galeria.json")
+      cargarJSON("data/config.json")
     ]);
   } catch (err) {
     console.error("Error al cargar los datos:", err);
@@ -55,7 +53,6 @@ async function iniciar() {
   aplicarConfig();
   renderServicios();
   renderCalculadora();
-  renderGaleria();
   iniciarReveal();
 }
 
@@ -86,6 +83,9 @@ function aplicarConfig() {
   $("#contacto-horarios").textContent = config.horarios;
   $("#footer-instagram").href = ig;
   $("#footer-whatsapp").href = wa;
+
+  const igBtn = $("#instagram-btn");
+  if (igBtn) igBtn.href = ig;
 }
 
 function linkWhatsApp(mensaje) {
@@ -282,93 +282,6 @@ function mensajeWhatsApp(lineas, total) {
 }
 
 /* =========================================================================
-   Galería
-   ========================================================================= */
-let categoriaActiva = "Todos";
-
-function renderGaleria() {
-  renderFiltros();
-  renderItems();
-}
-
-function renderFiltros() {
-  const cont = $("#galeria-filtros");
-  const cats = ["Todos", ...(galeria.categorias || [])];
-  cont.innerHTML = cats.map((c) => `
-    <button class="filtro ${c === categoriaActiva ? "filtro--activo" : ""}" data-cat="${c}">${c}</button>
-  `).join("");
-
-  cont.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filtro");
-    if (!btn) return;
-    categoriaActiva = btn.dataset.cat;
-    $$(".filtro", cont).forEach((b) => b.classList.toggle("filtro--activo", b === btn));
-    renderItems();
-  });
-}
-
-function renderItems() {
-  const grid = $("#galeria-grid");
-  let items = galeria.items || [];
-
-  if (categoriaActiva !== "Todos") {
-    items = items.filter((i) => i.categoria === categoriaActiva);
-  }
-
-  if (items.length === 0) {
-    grid.innerHTML = `<p class="galeria__vacio">Muy pronto vas a ver los trabajos de VELVET acá. ✦</p>`;
-    return;
-  }
-
-  grid.innerHTML = items.map((i) => `
-    <figure class="trabajo" data-titulo="${i.titulo || ""}" data-img="${i.imagen || ""}">
-      ${i.imagen ? `<img src="${i.imagen}" alt="${i.descripcion || i.titulo || "Trabajo de VELVET"}" loading="lazy" />` : `<div class="trabajo__placeholder">VELVET</div>`}
-      <figcaption class="trabajo__overlay">
-        <span class="trabajo__titulo">${i.titulo || ""}</span>
-        ${i.descripcion ? `<span class="trabajo__desc">${i.descripcion}</span>` : ""}
-      </figcaption>
-    </figure>
-  `).join("");
-}
-
-// Abrir lightbox al hacer clic en un trabajo (delegación de eventos)
-$("#galeria-grid").addEventListener("click", (e) => {
-  const t = e.target.closest(".trabajo");
-  if (!t) return;
-  abrirLightbox(t.dataset.img, t.dataset.titulo);
-});
-
-function abrirLightbox(img, titulo) {
-  const lb = $("#lightbox");
-  const imgEl = $("#lightbox-img");
-  const tituloEl = $("#lightbox-titulo");
-
-  if (img) {
-    imgEl.src = img;
-    imgEl.style.display = "block";
-  } else {
-    imgEl.style.display = "none";
-  }
-  tituloEl.textContent = titulo || "";
-  lb.classList.add("lightbox--abierto");
-  lb.setAttribute("aria-hidden", "false");
-}
-
-function cerrarLightbox() {
-  const lb = $("#lightbox");
-  lb.classList.remove("lightbox--abierto");
-  lb.setAttribute("aria-hidden", "true");
-}
-
-$("#lightbox-cerrar").addEventListener("click", cerrarLightbox);
-$("#lightbox").addEventListener("click", (e) => {
-  if (e.target.id === "lightbox") cerrarLightbox();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") cerrarLightbox();
-});
-
-/* =========================================================================
    Navegación y acordeón
    ========================================================================= */
 function configurarNavegacion() {
@@ -435,7 +348,7 @@ function configurarVolverArriba() {
    Animación de aparición
    ========================================================================= */
 function iniciarReveal() {
-  const candidatos = $$(".encabezado-seccion, .servicio, .tarjeta, .trabajo, .contacto__item, .promociones__vacio");
+  const candidatos = $$(".encabezado-seccion, .servicio, .tarjeta, .contacto__item, .promociones__vacio, .instagram-feed");
   candidatos.forEach((el) => el.classList.add("revelar"));
 
   const obs = new IntersectionObserver(
