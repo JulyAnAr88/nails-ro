@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de precios | VELVET</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #F9F3E5;
+      color: #282522;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .admin { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: #E6A5AA; }
+    .volver {
+      display: block;
+      text-align: center;
+      font-size: .85rem;
+      color: #6b6259;
+      margin-bottom: 1.5rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .volver:hover { color: #E6A5AA; }
+    fieldset {
+      border: 1px solid #D7CFC1;
+      border-radius: 12px;
+      background: #fff;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    legend {
+      font-weight: 600;
+      font-size: .9rem;
+      padding: 0 .5rem;
+      color: #E6A5AA;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    label { display: block; margin-bottom: .9rem; font-size: .9rem; }
+    label:last-child { margin-bottom: 0; }
+    input {
+      width: 100%;
+      padding: .6rem .75rem;
+      border: 1px solid #D7CFC1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .9rem;
+      background: #F9F3E5;
+    }
+    input:focus { outline: 2px solid #E6A5AA; border-color: transparent; }
+    button {
+      padding: .75rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #E6A5AA;
+      color: #fff;
+      font-family: inherit;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s ease;
+    }
+    button:hover { background: #d99096; }
+    button:disabled { opacity: .5; cursor: default; }
+    button.secundario {
+      background: transparent;
+      border: 1px solid #282522;
+      color: #282522;
+      width: 100%;
+      margin-top: .5rem;
+    }
+    button.secundario:hover { background: #282522; color: #F9F3E5; }
+    #btn-guardar { width: 100%; }
+    .msg { font-size: .87rem; margin-top: .75rem; padding: .6rem .8rem; border-radius: 6px; }
+    .msg.error { background: #fbeaea; color: #a94442; }
+    .msg.exito { background: #eaf5ea; color: #2e7d32; }
+    .msg.info { background: #F2DADD; color: #282522; }
+    .nota { font-size: .78rem; color: #6b6259; margin-top: .4rem; }
+    .fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: .75rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px dashed #D7CFC1;
+    }
+    .fila:last-of-type { border-bottom: none; }
+    .fila input { flex: 1 1 130px; min-width: 0; margin-top: 0; }
+    .fila input.campo-precio { flex: 0 1 110px; }
+    .btn-borrar {
+      flex: 0 0 38px;
+      padding: .6rem 0;
+      background: transparent;
+      border: 1px solid #D7CFC1;
+      color: #a94442;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .btn-borrar:hover { background: #a94442; border-color: #a94442; color: #fff; }
+    #editor[hidden] { display: none; }
+    .accion-guardar { width: 100%; }
+  </style>
+</head>
+<body>
+  <main class="admin">
+    <h1>VELVET <span>— Gestión de precios</span></h1>
+    <a class="volver" href="index.html">← Volver al sitio</a>
+
+    <!-- ===== Puerta de contraseña ===== -->
+    <section id="gate">
+      <form id="form-clave" autocomplete="off">
+        <fieldset>
+          <legend>Acceso</legend>
+          <label>Contraseña
+            <input type="password" id="clave" required autofocus />
+          </label>
+          <button type="submit">Entrar</button>
+          <p class="msg error" id="gate-error" hidden>Contraseña incorrecta.</p>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- ===== Panel ===== -->
+    <section id="panel" hidden>
+      <form id="form-precios" autocomplete="off">
+        <fieldset>
+          <legend>Conexión con GitHub</legend>
+          <label>Token de GitHub
+            <input type="password" id="token" placeholder="ghp_ o github_pat_..." />
+          </label>
+          <label>Usuario (owner)
+            <input type="text" id="owner" placeholder="tu-usuario" />
+          </label>
+          <label>Repositorio
+            <input type="text" id="repo" placeholder="ro-nails" />
+          </label>
+          <button type="button" class="secundario" id="btn-guardar">Probar y cargar precios</button>
+          <p class="msg" id="config-msg" hidden></p>
+          <p class="nota">El token se guarda solo en este navegador. Necesita permiso sobre el repo.</p>
+        </fieldset>
+
+        <div id="editor" hidden>
+          <fieldset>
+            <legend>Ajustes generales</legend>
+            <label>Máximo de uñas por decoración
+              <input type="text" inputmode="numeric" id="maxUnas" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Técnicas</legend>
+            <div id="lista-tecnicas"></div>
+            <button type="button" class="secundario" data-agregar="tecnicas">+ Agregar técnica</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Decoraciones (costo por uña)</legend>
+            <div id="lista-decoraciones"></div>
+            <button type="button" class="secundario" data-agregar="decoraciones">+ Agregar decoración</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Retiros</legend>
+            <div id="lista-retiros"></div>
+            <button type="button" class="secundario" data-agregar="retiros">+ Agregar retiro</button>
+          </fieldset>
+
+          <button type="submit" class="accion-guardar">Guardar precios</button>
+          <p class="msg" id="guardado-msg" hidden></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/cargarprecios.js"></script>
+</body>
+</html>

@@ -1,15 +1,14 @@
 {
   "tecnicas": [
     { "id": "semipermanente", "nombre": "Esmaltado semipermanente", "descripcion": "Aplicación de esmalte de larga duración", "precio": 12000 },
-    { "id": "capping", "nombre": "Capping gel", "descripcion": "Recubrimiento y refuerzo de la uña natural", "precio": 24000 },
-    { "id": "softgel", "nombre": "Soft gel", "descripcion": "Extensiones y construcción de uñas mediante tips de gel", "precio": 26000 },
-    { "id": "softgelxxl", "nombre": "Soft gel XXL", "descripcion": "Extensiones de mayor longitud", "precio": 30000 }
+    { "id": "capping", "nombre": "Capping gel", "descripcion": "Recubrimiento y refuerzo de la uña natural", "precio": 20000 },
+    { "id": "softgel", "nombre": "Soft gel", "descripcion": "Extensiones y construcción de uñas mediante tips de gel", "precio": 24000 },
+    { "id": "softgelxxl", "nombre": "Soft gel XXL", "descripcion": "Extensiones de mayor longitud", "precio": 26000 }
   ],
   "decoraciones": [
     { "id": "unacompleta", "nombre": "Uña completa strass", "precioPorUna": 800 },
     { "id": "polvo", "nombre": "Polvo", "precioPorUna": 250 },
     { "id": "encapsulado", "nombre": "Encapsulado", "precioPorUna": 500 },
-    { "id": "babyboomer", "nombre": "Babyboomer", "precioPorUna": 500 },
     { "id": "aura", "nombre": "Aura", "precioPorUna": 400 },
     { "id": "french", "nombre": "French", "precioPorUna": 500 },
     { "id": "nailart", "nombre": "Nail art", "precioPorUna": 250 },
