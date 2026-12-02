@@ -739,7 +739,7 @@ button { font-family: inherit; cursor: pointer; }
 .footer {
   background: var(--negro);
   color: var(--crema);
-  padding: 4rem 0 2rem;
+  padding: 4rem 0 6rem;
   text-align: center;
 }
 
